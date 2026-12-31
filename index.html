@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BHIHI TV - Premium IPTV Streaming</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #0b0e14;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        header {
+            background: rgba(11, 14, 20, 0.95);
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #1e2636;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h2 {
+            font-size: 24px;
+            letter-spacing: 1px;
+        }
+
+        header h2 span {
+            color: #00d2ff;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #cbd5e1;
+            margin-left: 25px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: #00d2ff;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 95px 20px;
+            background: radial-gradient(circle at top, #132238 0%, #0b0e14 70%);
+        }
+
+        .hero h1 {
+            font-size: 46px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: #00d2ff;
+        }
+
+        .hero p {
+            color: #94a3b8;
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero-btn {
+            background: #00d2ff;
+            color: #0b0e14;
+            border: none;
+            padding: 15px 32px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .hero-btn:hover {
+            background: #00b8e6;
+            transform: translateY(-2px);
+        }
+
+        .trial-btn {
+            background: transparent;
+            color: #00d2ff;
+            border: 2px solid #00d2ff;
+            padding: 13px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s, color 0.2s;
+        }
+
+        .trial-btn:hover {
+            background: #00d2ff;
+            color: #0b0e14;
+            transform: translateY(-2px);
+        }
+
+        .pricing {
+            padding: 60px 8%;
+            text-align: center;
+        }
+
+        .pricing h2 {
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .pricing .subtitle {
+            color: #94a3b8;
+            margin-bottom: 45px;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1050px;
+            margin: 0 auto;
+        }
+
+        .plan-card {
+            background: #131823;
+            border: 1px solid #1f293d;
+            border-radius: 14px;
+            padding: 35px 25px;
+            position: relative;
+            transition: transform 0.25s, border-color 0.25s;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-8px);
+            border-color: #00d2ff;
+        }
+
+        .plan-card.popular {
+            border: 2px solid #00d2ff;
+            background: #161d2b;
+            transform: scale(1.03);
+        }
+
+        .plan-card.popular:hover {
+            transform: scale(1.03) translateY(-8px);
+        }
+
+        .badge {
+            position: absolute;
+            top: -13px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #00d2ff;
+            color: #0b0e14;
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .plan-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #e2e8f0;
+        }
+
+        .price {
+            font-size: 42px;
+            font-weight: bold;
+            color: #00d2ff;
+            margin-bottom: 25px;
+        }
+
+        .price span {
+            font-size: 18px;
+            color: #94a3b8;
+        }
+
+        .features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 30px;
+            padding: 0 10px;
+        }
+
+        .features li {
+            padding: 9px 0;
+            border-bottom: 1px solid #1f293d;
+            color: #cbd5e1;
+            font-size: 15px;
+        }
+
+        .features li::before {
+            content: "✔ ";
+            color: #00d2ff;
+            font-weight: bold;
+        }
+
+        .order-btn {
+            width: 100%;
+            background: #25D366;
+            color: #ffffff;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .order-btn:hover {
+            background: #1ebe5b;
+        }
+
+        /* 24h Free Trial Section */
+        .trial-section {
+            margin: 20px 8% 60px;
+            background: linear-gradient(135deg, #131c2e 0%, #0f293a 100%);
+            border: 1px solid #00d2ff;
+            border-radius: 16px;
+            padding: 45px 30px;
+            text-align: center;
+            max-width: 1050px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .trial-section h2 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .trial-section h2 span {
+            color: #00d2ff;
+        }
+
+        .trial-section p {
+            color: #cbd5e1;
+            margin-bottom: 25px;
+            font-size: 16px;
+        }
+
+        .trial-section .order-btn {
+            max-width: 300px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid #1e2636;
+            color: #64748b;
+            font-size: 14px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 800px) {
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+            }
+
+            .plan-card.popular {
+                transform: none;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            nav a {
+                margin-left: 12px;
+                font-size: 14px;
+            }
+
+            .trial-section {
+                margin: 20px 5% 50px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>BHIHI <span>TV</span></h2>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#pricing">Plans</a>
+            <a href="#trial">Free Test</a>
+            <a href="https://wa.me/212640768197" target="_blank">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Welcome to <span>BHIHI TV</span></h1>
+        <p>Watch all live sports, movies, and series in 4K without freezing on Smart TV, Android, iPhone, and PC.</p>
+        <div class="hero-buttons">
+            <button class="hero-btn" onclick="document.getElementById('pricing').scrollIntoView()">
+                View Plans
+            </button>
+            <button class="trial-btn" onclick="orderTrial()">
+                Free 24h Test
+            </button>
+        </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+        <h2>Choose Your Plan</h2>
+        <p class="subtitle">Instant activation via WhatsApp after order</p>
+
+        <div class="pricing-grid">
+
+            <!-- 3 Months Plan -->
+            <div class="plan-card">
+                <h3>3 Months</h3>
+                <div class="price">100 <span>DH</span></div>
+                <ul class="features">
+                    <li>+15,000 Live Channels</li>
+                    <li>Movies & Series (VOD)</li>
+                    <li>4K / FHD / HD Quality</li>
+                    <li>Anti-Freeze Technology</li>
+                    <li>24/7 WhatsApp Support</li>
+                </ul>
+                <button class="order-btn" onclick="orderPlan('3 Months', 100)">
+                    Order via WhatsApp
+                </button>
+            </div>
+
+            <!-- 6 Months Plan -->
+            <div class="plan-card">
+                <h3>6 Months</h3>
+                <div class="price">150 <span>DH</span></div>
+                <ul class="features">
+                    <li>+15,000 Live Channels</li>
+                    <li>Movies & Series (VOD)</li>
+                    <li>4K / FHD / HD Quality</li>
+                    <li>Anti-Freeze Technology</li>
+                    <li>24/7 WhatsApp Support</li>
+                </ul>
+                <button class="order-btn" onclick="orderPlan('6 Months', 150)">
+                    Order via WhatsApp
+                </button>
+            </div>
+
+            <!-- 12 Months Plan -->
+            <div class="plan-card popular">
+                <div class="badge">BEST VALUE</div>
+                <h3>12 Months</h3>
+                <div class="price">250 <span>DH</span></div>
+                <ul class="features">
+                    <li>+15,000 Live Channels</li>
+                    <li>Movies & Series (VOD)</li>
+                    <li>4K / FHD / HD Quality</li>
+                    <li>Anti-Freeze Technology</li>
+                    <li>24/7 Priority Support</li>
+                </ul>
+                <button class="order-btn" onclick="orderPlan('12 Months', 250)">
+                    Order via WhatsApp
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Free 24h Trial Section -->
+    <section class="trial-section" id="trial">
+        <h2>Not sure yet? Try our <span>24H Free Test</span></h2>
+        <p>Test the quality, speed, and channels on your device before subscribing.</p>
+        <button class="order-btn" onclick="orderTrial()">
+            Request 24h Test on WhatsApp
+        </button>
+    </section>
+
+    <footer>
+        <p>© 2026 BHIHI TV. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const whatsappNumber = "212640768197";
+
+        function orderPlan(planName, price) {
+            const message = `Salam BHIHI TV, bghit ndir abonnement IPTV:%0A%0A- *Plan:* ${planName}%0A- *Price:* ${price} DH`;
+            window.open(`https://wa.me/${whatsappNumber}?text=${message}`, '_blank');
+        }
+
+        function orderTrial() {
+            const message = `Salam BHIHI TV, bghit njerreb *Test 24h Gratuit* dial IPTV.`;
+            window.open(`https://wa.me/${whatsappNumber}?text=${message}`, '_blank');
+        }
+    </script>
+
+</body>
+</html>
